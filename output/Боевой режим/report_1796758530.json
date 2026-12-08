@@ -1,0 +1,106 @@
+{
+  "suricata": {
+    "dns_counts": {
+      "192.168.1.45": 5,
+      "192.168.1.67": 2
+    },
+    "alerts": [
+      {
+        "src_ip": "192.168.1.45",
+        "dest_ip": "45.33.32.156",
+        "signature": "ET MALWARE C2 Beacon",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.67",
+        "dest_ip": "185.220.101.5",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "192.168.1.45",
+        "dest_ip": "45.33.32.156",
+        "signature": "ET TROJAN Possible C2",
+        "severity": 1
+      }
+    ],
+    "suspicious_ips": [
+      "192.168.1.45",
+      "192.168.1.67"
+    ]
+  },
+  "vulners": {
+    "total": 10,
+    "dangerous": [],
+    "dangerous_count": 0,
+    "all_cvss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "virustotal": {
+    "total_checked": 4,
+    "malicious_ips": [
+      {
+        "ip": "185.220.101.5",
+        "malicious": 11,
+        "country": "DE"
+      }
+    ],
+    "malicious_count": 1,
+    "stats_summary": [
+      {
+        "ip": "45.33.32.156",
+        "malicious": 2,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "192.168.1.67",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "185.220.101.5",
+        "malicious": 11,
+        "suspicious": 5,
+        "country": "DE"
+      },
+      {
+        "ip": "192.168.1.45",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "action": "block_ip",
+      "ip": "192.168.1.45",
+      "reason": "suspicious activity in Suricata logs",
+      "status": "simulated"
+    },
+    {
+      "action": "block_ip",
+      "ip": "192.168.1.67",
+      "reason": "suspicious activity in Suricata logs",
+      "status": "simulated"
+    },
+    {
+      "action": "block_ip",
+      "ip": "185.220.101.5",
+      "reason": "VirusTotal: 11 detections",
+      "status": "simulated"
+    }
+  ]
+}

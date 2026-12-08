@@ -1,0 +1,4 @@
+action,ip,reason,status
+block_ip,192.168.1.45,suspicious activity in Suricata logs,simulated
+block_ip,192.168.1.67,suspicious activity in Suricata logs,simulated
+block_ip,185.220.101.5,VirusTotal: 11 detections,simulated
