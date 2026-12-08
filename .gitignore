@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+!output/.gitkeep
+#output/*.json
+#output/*.csv
+#output/*.png
+#output/*.html
