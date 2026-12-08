@@ -1,0 +1,10 @@
+{"timestamp": "2026-12-08T10:00:01.123456+0000", "event_type": "dns", "src_ip": "192.168.1.45", "dest_ip": "8.8.8.8", "dns": {"rrname": "example.com", "rcode": "NOERROR"}}
+{"timestamp": "2026-12-08T10:00:02.234567+0000", "event_type": "dns", "src_ip": "192.168.1.45", "dest_ip": "8.8.8.8", "dns": {"rrname": "suspicious-domain.xyz", "rcode": "NOERROR"}}
+{"timestamp": "2026-12-08T10:00:03.345678+0000", "event_type": "alert", "src_ip": "192.168.1.45", "dest_ip": "45.33.32.156", "alert": {"signature": "ET MALWARE C2 Beacon", "severity": 1, "category": "A Network Trojan was detected"}}
+{"timestamp": "2026-12-08T10:00:04.456789+0000", "event_type": "dns", "src_ip": "192.168.1.67", "dest_ip": "8.8.8.8", "dns": {"rrname": "google.com", "rcode": "NOERROR"}}
+{"timestamp": "2026-12-08T10:00:05.567890+0000", "event_type": "dns", "src_ip": "192.168.1.45", "dest_ip": "8.8.8.8", "dns": {"rrname": "malware-c2.ru", "rcode": "NOERROR"}}
+{"timestamp": "2026-12-08T10:00:06.678901+0000", "event_type": "alert", "src_ip": "192.168.1.67", "dest_ip": "185.220.101.5", "alert": {"signature": "ET SCAN SSH Bruteforce", "severity": 2, "category": "Attempted Information Leak"}}
+{"timestamp": "2026-12-08T10:00:07.789012+0000", "event_type": "dns", "src_ip": "192.168.1.45", "dest_ip": "8.8.8.8", "dns": {"rrname": "c2-server.evil", "rcode": "NOERROR"}}
+{"timestamp": "2026-12-08T10:00:08.890123+0000", "event_type": "dns", "src_ip": "192.168.1.67", "dest_ip": "8.8.8.8", "dns": {"rrname": "github.com", "rcode": "NOERROR"}}
+{"timestamp": "2026-12-08T10:00:09.901234+0000", "event_type": "alert", "src_ip": "192.168.1.45", "dest_ip": "45.33.32.156", "alert": {"signature": "ET TROJAN Possible C2", "severity": 1, "category": "A Network Trojan was detected"}}
+{"timestamp": "2026-12-08T10:00:10.012345+0000", "event_type": "dns", "src_ip": "192.168.1.45", "dest_ip": "8.8.8.8", "dns": {"rrname": "exfiltrate-data.top", "rcode": "NOERROR"}}
