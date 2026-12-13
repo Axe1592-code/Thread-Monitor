@@ -1,7 +1,10 @@
 <div align="center">
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=F85149&height=2&width=100%" />
+
 <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=28&duration=3000&pause=1000&color=F85149&center=true&vCenter=true&width=700&lines=THREAT+MONITOR;%D0%90%D0%B2%D1%82%D0%BE%D0%BC%D0%B0%D1%82%D0%B8%D0%B7%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9+%D0%BC%D0%BE%D0%BD%D0%B8%D1%82%D0%BE%D1%80%D0%B8%D0%BD%D0%B3+%D1%83%D0%B3%D1%80%D0%BE%D0%B7;Python+%C2%B7+FastAPI+%C2%B7+AI+%C2%B7+ML+%C2%B7+Docker" alt="Typing SVG" />
 
+<img src="https://capsule-render.vercel.app/api?type=rect&color=F85149&height=2&width=100%" />
 
 # 🛡️ THREAT MONITOR
 **Автоматизированный мониторинг и реагирование на угрозы**
@@ -30,6 +33,7 @@
 </div>
 
 ---
+
 <div align="center">
 <span style="color: green;">
 
@@ -48,6 +52,8 @@
 > ⚠️ **Внимание:** Проект создан в образовательных целях. Использование против чужих систем без разрешения незаконно.
 
 </div>
+
+![Демо работы](docs/demo.gif)
 
 <br>
 
