@@ -4,6 +4,7 @@ import config
 
 def _mock_vulners_response(query: str) -> dict:
     """Генерирует имитацию ответа от API Vulners с реалистичными данными"""
+    random.seed(query)
     vulns = []
     for i in range(random.randint(3, 8)):
         cvss = round(random.uniform(4.0, 9.8), 1)

@@ -4,6 +4,7 @@ import config
 
 def _mock_virustotal_response(ip: str) -> dict:
     """Генерирует имитацию ответа от API VirusTotal для указанного IP"""
+    random.seed(ip)
     malicious = random.randint(0, 15)
     suspicious = random.randint(0, 5)
     harmless = random.randint(50, 80)
