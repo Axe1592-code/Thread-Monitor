@@ -1,0 +1,17 @@
+services:
+  threat-monitor:
+    build: .
+    container_name: threat_monitor_app
+    volumes:
+      - ./output:/app/output
+      - ./data:/app/data
+      - ./templates:/app/templates
+    stdin_open: true
+    tty: true
+    ports:
+      - "9090:9000"
+    environment:
+      - PYTHONUNBUFFERED=1
+      - TERM=xterm
+      - TZ=Europe/Samara
+    command: python docker_entrypoint.py
