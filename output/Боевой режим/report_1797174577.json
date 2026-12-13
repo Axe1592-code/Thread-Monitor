@@ -1,0 +1,514 @@
+{
+  "suricata": {
+    "dns_counts": {
+      "192.168.1.54": 4,
+      "192.168.1.44": 3,
+      "185.220.101.5": 3,
+      "192.168.1.61": 2,
+      "192.168.1.32": 2,
+      "104.244.42.1": 2,
+      "192.168.1.69": 2,
+      "192.168.1.59": 2,
+      "192.168.1.42": 2,
+      "192.168.1.74": 2,
+      "192.168.1.23": 2,
+      "192.168.1.55": 2,
+      "192.168.1.27": 2,
+      "192.168.1.58": 1,
+      "192.168.1.20": 1,
+      "192.168.1.63": 1,
+      "192.168.1.17": 1,
+      "192.168.1.12": 1,
+      "45.33.32.156": 1,
+      "192.168.1.56": 1,
+      "192.168.1.79": 1,
+      "192.168.1.76": 1,
+      "192.168.1.60": 1,
+      "192.168.1.47": 1,
+      "192.168.1.21": 1,
+      "192.168.1.71": 1,
+      "192.168.1.16": 1,
+      "192.168.1.35": 1,
+      "192.168.1.33": 1,
+      "192.168.1.51": 1,
+      "192.168.1.38": 1,
+      "192.168.1.28": 1,
+      "192.168.1.57": 1,
+      "192.168.1.14": 1,
+      "192.168.1.39": 1,
+      "192.168.1.13": 1,
+      "192.168.1.49": 1
+    },
+    "alerts": [
+      {
+        "src_ip": "185.220.101.5",
+        "dest_ip": "198.51.100.7",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "192.168.1.38",
+        "dest_ip": "8.8.8.80",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "192.168.1.61",
+        "dest_ip": "8.8.8.42",
+        "signature": "ET MALWARE C2 Beacon",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.68",
+        "dest_ip": "8.8.8.147",
+        "signature": "ET EXPLOIT Apache Log4j RCE",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.22",
+        "dest_ip": "8.8.8.252",
+        "signature": "ET EXPLOIT Apache Log4j RCE",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.69",
+        "dest_ip": "8.8.8.200",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "192.168.1.38",
+        "dest_ip": "8.8.8.191",
+        "signature": "ET MALWARE C2 Beacon",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.17",
+        "dest_ip": "8.8.8.2",
+        "signature": "ET EXPLOIT Apache Log4j RCE",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.69",
+        "dest_ip": "8.8.8.63",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "192.168.1.16",
+        "dest_ip": "8.8.8.93",
+        "signature": "ET TROJAN Possible C2",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.61",
+        "dest_ip": "8.8.8.93",
+        "signature": "ET TROJAN Possible C2",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.63",
+        "dest_ip": "8.8.8.239",
+        "signature": "ET MALWARE C2 Beacon",
+        "severity": 1
+      },
+      {
+        "src_ip": "192.168.1.46",
+        "dest_ip": "8.8.8.105",
+        "signature": "ET POLICY Suspicious User-Agent",
+        "severity": 3
+      },
+      {
+        "src_ip": "198.51.100.7",
+        "dest_ip": "45.33.32.156",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "45.33.32.156",
+        "dest_ip": "198.51.100.7",
+        "signature": "ET SCAN SSH Bruteforce",
+        "severity": 2
+      },
+      {
+        "src_ip": "192.168.1.42",
+        "dest_ip": "8.8.8.190",
+        "signature": "ET MALWARE C2 Beacon",
+        "severity": 1
+      }
+    ],
+    "suspicious_ips": [
+      "185.220.101.5",
+      "192.168.1.16",
+      "192.168.1.17",
+      "192.168.1.22",
+      "192.168.1.38",
+      "192.168.1.42",
+      "192.168.1.61",
+      "192.168.1.63",
+      "192.168.1.68",
+      "192.168.1.69",
+      "198.51.100.7",
+      "45.33.32.156"
+    ]
+  },
+  "vulners": {
+    "total": 10,
+    "dangerous": [],
+    "dangerous_count": 0,
+    "all_cvss": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "virustotal": {
+    "total_checked": 25,
+    "malicious_ips": [
+      {
+        "ip": "185.220.101.5",
+        "malicious": 11,
+        "country": "DE"
+      }
+    ],
+    "malicious_count": 1,
+    "stats_summary": [
+      {
+        "ip": "8.8.8.191",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.239",
+        "malicious": 1,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "185.220.101.5",
+        "malicious": 11,
+        "suspicious": 5,
+        "country": "DE"
+      },
+      {
+        "ip": "192.168.1.22",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "8.8.8.147",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "192.168.1.17",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "8.8.8.252",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.2",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.63",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.42",
+        "malicious": 0,
+        "suspicious": 1,
+        "country": "US"
+      },
+      {
+        "ip": "192.168.1.69",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "192.168.1.68",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "8.8.8.105",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "192.168.1.42",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "192.168.1.38",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "192.168.1.61",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "192.168.1.46",
+        "malicious": 0,
+        "suspicious": 1,
+        "country": "unknown"
+      },
+      {
+        "ip": "8.8.8.80",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.190",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.200",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "192.168.1.16",
+        "malicious": 0,
+        "suspicious": 1,
+        "country": "unknown"
+      },
+      {
+        "ip": "45.33.32.156",
+        "malicious": 2,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "8.8.8.93",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "US"
+      },
+      {
+        "ip": "192.168.1.63",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      },
+      {
+        "ip": "198.51.100.7",
+        "malicious": 0,
+        "suspicious": 0,
+        "country": "unknown"
+      }
+    ]
+  },
+  "new_sources": {
+    "malicious_count": 4,
+    "malicious_ips": [
+      {
+        "ip": "185.220.101.5",
+        "source": "AbuseIPDB",
+        "score": "100%"
+      },
+      {
+        "ip": "185.220.101.5",
+        "source": "AlienVault",
+        "score": "50 pulses"
+      },
+      {
+        "ip": "45.33.32.156",
+        "source": "AlienVault",
+        "score": "4 pulses"
+      },
+      {
+        "ip": "198.51.100.7",
+        "source": "AlienVault",
+        "score": "1 pulses"
+      }
+    ]
+  },
+  "risk_data": {
+    "threats": [
+      {
+        "ip": "185.220.101.5",
+        "score": 66,
+        "level": "Высокий",
+        "factors": "VT: 11 детектов (+50), DNS: 3 запросов (+6), Алерты: 1 (+10)"
+      },
+      {
+        "ip": "192.168.1.61",
+        "score": 24,
+        "level": "Средний",
+        "factors": "DNS: 2 запросов (+4), Алерты: 2 (+20)"
+      },
+      {
+        "ip": "192.168.1.69",
+        "score": 24,
+        "level": "Средний",
+        "factors": "DNS: 2 запросов (+4), Алерты: 2 (+20)"
+      },
+      {
+        "ip": "192.168.1.38",
+        "score": 22,
+        "level": "Средний",
+        "factors": "DNS: 1 запросов (+2), Алерты: 2 (+20)"
+      },
+      {
+        "ip": "192.168.1.42",
+        "score": 14,
+        "level": "Низкий",
+        "factors": "DNS: 2 запросов (+4), Алерты: 1 (+10)"
+      },
+      {
+        "ip": "45.33.32.156",
+        "score": 12,
+        "level": "Низкий",
+        "factors": "DNS: 1 запросов (+2), Алерты: 1 (+10)"
+      },
+      {
+        "ip": "192.168.1.17",
+        "score": 12,
+        "level": "Низкий",
+        "factors": "DNS: 1 запросов (+2), Алерты: 1 (+10)"
+      },
+      {
+        "ip": "192.168.1.63",
+        "score": 12,
+        "level": "Низкий",
+        "factors": "DNS: 1 запросов (+2), Алерты: 1 (+10)"
+      },
+      {
+        "ip": "192.168.1.16",
+        "score": 12,
+        "level": "Низкий",
+        "factors": "DNS: 1 запросов (+2), Алерты: 1 (+10)"
+      },
+      {
+        "ip": "192.168.1.68",
+        "score": 10,
+        "level": "Низкий",
+        "factors": "Алерты: 1 (+10)"
+      },
+      {
+        "ip": "192.168.1.22",
+        "score": 10,
+        "level": "Низкий",
+        "factors": "Алерты: 1 (+10)"
+      },
+      {
+        "ip": "198.51.100.7",
+        "score": 10,
+        "level": "Низкий",
+        "factors": "Алерты: 1 (+10)"
+      }
+    ],
+    "critical_count": 0,
+    "high_count": 1,
+    "medium_count": 3,
+    "low_count": 8
+  },
+  "actions": [
+    {
+      "action": "notify",
+      "ip": "185.220.101.5",
+      "reason": "Высокий риск (66)",
+      "status": "notified"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.61",
+      "reason": "Средний риск (24)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.69",
+      "reason": "Средний риск (24)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.38",
+      "reason": "Средний риск (22)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.42",
+      "reason": "Низкий риск (14)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "45.33.32.156",
+      "reason": "Низкий риск (12)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.17",
+      "reason": "Низкий риск (12)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.63",
+      "reason": "Низкий риск (12)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.16",
+      "reason": "Низкий риск (12)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.68",
+      "reason": "Низкий риск (10)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "192.168.1.22",
+      "reason": "Низкий риск (10)",
+      "status": "logged"
+    },
+    {
+      "action": "log",
+      "ip": "198.51.100.7",
+      "reason": "Низкий риск (10)",
+      "status": "logged"
+    }
+  ]
+}

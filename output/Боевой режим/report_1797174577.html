@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Threat Monitor Report</title>
+<style>
+  body { background:#0d1117; color:#c9d1d9; font-family:'Courier New',monospace; padding:20px; }
+  h1 { color:#58a6ff; }
+  h2 { color:#f0883e; border-bottom:1px solid #30363d; }
+  .stat { display:inline-block; background:#161b22; padding:12px 20px; margin:6px; border:1px solid #30363d; border-radius:6px; }
+  .stat-num { font-size:28px; color:#f85149; display:block; }
+  table { width:100%; border-collapse:collapse; margin-top:10px; }
+  th,td { border:1px solid #30363d; padding:6px; text-align:left; }
+  th { background:#161b22; color:#58a6ff; }
+  .hit { color:#f85149; font-weight:bold; }
+</style>
+</head>
+<body>
+<h1>Threat Monitor Report</h1>
+<p>Дата: 13.12.2026 19:09:37</p>
+<div>
+  <div class="stat"><span class="stat-num">16</span>алертов Suricata</div>
+  <div class="stat"><span class="stat-num">0</span>опасных CVE</div>
+  <div class="stat"><span class="stat-num">1</span>malicious IP</div>
+  <div class="stat"><span class="stat-num">12</span>действий</div>
+</div>
+<h2>Опасные уязвимости (CVSS >= 7.0)</h2>
+<table><tr><th>CVE</th><th>CVSS</th><th>Описание</th></tr>
+<tr><td colspan='3'>—</td></tr>
+</table>
+<h2>Подозрительные IP</h2>
+<table><tr><th>IP</th><th>Причина</th></tr>
+<tr><td>185.220.101.5</td><td>suspicious activity</td></tr><tr><td>192.168.1.16</td><td>suspicious activity</td></tr><tr><td>192.168.1.17</td><td>suspicious activity</td></tr><tr><td>192.168.1.22</td><td>suspicious activity</td></tr><tr><td>192.168.1.38</td><td>suspicious activity</td></tr><tr><td>192.168.1.42</td><td>suspicious activity</td></tr><tr><td>192.168.1.61</td><td>suspicious activity</td></tr><tr><td>192.168.1.63</td><td>suspicious activity</td></tr><tr><td>192.168.1.68</td><td>suspicious activity</td></tr><tr><td>192.168.1.69</td><td>suspicious activity</td></tr><tr><td>198.51.100.7</td><td>suspicious activity</td></tr><tr><td>45.33.32.156</td><td>suspicious activity</td></tr>
+</table>
+<h2>Выполненные действия</h2>
+<table><tr><th>Действие</th><th>IP</th><th>Причина</th></tr>
+<tr><td>notify</td><td class='hit'>185.220.101.5</td><td>Высокий риск (66)</td></tr><tr><td>log</td><td class='hit'>192.168.1.61</td><td>Средний риск (24)</td></tr><tr><td>log</td><td class='hit'>192.168.1.69</td><td>Средний риск (24)</td></tr><tr><td>log</td><td class='hit'>192.168.1.38</td><td>Средний риск (22)</td></tr><tr><td>log</td><td class='hit'>192.168.1.42</td><td>Низкий риск (14)</td></tr><tr><td>log</td><td class='hit'>45.33.32.156</td><td>Низкий риск (12)</td></tr><tr><td>log</td><td class='hit'>192.168.1.17</td><td>Низкий риск (12)</td></tr><tr><td>log</td><td class='hit'>192.168.1.63</td><td>Низкий риск (12)</td></tr><tr><td>log</td><td class='hit'>192.168.1.16</td><td>Низкий риск (12)</td></tr><tr><td>log</td><td class='hit'>192.168.1.68</td><td>Низкий риск (10)</td></tr><tr><td>log</td><td class='hit'>192.168.1.22</td><td>Низкий риск (10)</td></tr><tr><td>log</td><td class='hit'>198.51.100.7</td><td>Низкий риск (10)</td></tr>
+</table>
+<h2>Оценка уровня риска IP</h2>
+<table><tr><th>IP</th><th>Уровень</th><th>Баллы</th><th>Факторы</th></tr>
+<tr><td class='hit'>185.220.101.5</td><td>Высокий</td><td>66</td><td>VT: 11 детектов (+50), DNS: 3 запросов (+6), Алерты: 1 (+10)</td></tr><tr><td class='hit'>192.168.1.61</td><td>Средний</td><td>24</td><td>DNS: 2 запросов (+4), Алерты: 2 (+20)</td></tr><tr><td class='hit'>192.168.1.69</td><td>Средний</td><td>24</td><td>DNS: 2 запросов (+4), Алерты: 2 (+20)</td></tr><tr><td class='hit'>192.168.1.38</td><td>Средний</td><td>22</td><td>DNS: 1 запросов (+2), Алерты: 2 (+20)</td></tr><tr><td class='hit'>192.168.1.42</td><td>Низкий</td><td>14</td><td>DNS: 2 запросов (+4), Алерты: 1 (+10)</td></tr><tr><td class='hit'>45.33.32.156</td><td>Низкий</td><td>12</td><td>DNS: 1 запросов (+2), Алерты: 1 (+10)</td></tr><tr><td class='hit'>192.168.1.17</td><td>Низкий</td><td>12</td><td>DNS: 1 запросов (+2), Алерты: 1 (+10)</td></tr><tr><td class='hit'>192.168.1.63</td><td>Низкий</td><td>12</td><td>DNS: 1 запросов (+2), Алерты: 1 (+10)</td></tr><tr><td class='hit'>192.168.1.16</td><td>Низкий</td><td>12</td><td>DNS: 1 запросов (+2), Алерты: 1 (+10)</td></tr><tr><td class='hit'>192.168.1.68</td><td>Низкий</td><td>10</td><td>Алерты: 1 (+10)</td></tr><tr><td class='hit'>192.168.1.22</td><td>Низкий</td><td>10</td><td>Алерты: 1 (+10)</td></tr><tr><td class='hit'>198.51.100.7</td><td>Низкий</td><td>10</td><td>Алерты: 1 (+10)</td></tr>
+</table>
+<h2>AbuseIPDB / AlienVault</h2>
+<table><tr><th>IP</th><th>Источник</th><th>Уровень угрозы</th></tr>
+<tr><td class='hit'>185.220.101.5</td><td>AbuseIPDB</td><td>100%</td></tr><tr><td class='hit'>185.220.101.5</td><td>AlienVault</td><td>50 pulses</td></tr><tr><td class='hit'>45.33.32.156</td><td>AlienVault</td><td>4 pulses</td></tr><tr><td class='hit'>198.51.100.7</td><td>AlienVault</td><td>1 pulses</td></tr>
+</table>
+</body>
+</html>
