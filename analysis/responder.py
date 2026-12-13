@@ -2,7 +2,6 @@ import requests
 import config
 
 def _send_telegram(message: str) -> bool:
-    """Отправляет уведомление в Telegram или имитирует отправку"""
     if config.MOCK_MODE or not config.TELEGRAM_BOT_TOKEN or not config.TELEGRAM_CHAT_ID:
         print(f"[MOCK TELEGRAM] {message}")
         return True
@@ -13,36 +12,30 @@ def _send_telegram(message: str) -> bool:
     except Exception:
         return False
 
-def respond(suricata_result: dict, virustotal_result: dict) -> list[dict]:
-    """Имитирует блокировку опасных IP и отправляет уведомления"""
+def respond_risk_based(risk_data: dict) -> list[dict]:
+    """Реагирование в зависимости от уровня риска"""
     actions = []
-
-    for ip in suricata_result.get("suspicious_ips", []):
-        action = {
-            "action": "block_ip",
-            "ip": ip,
-            "reason": "suspicious activity in Suricata logs",
-            "status": "simulated",
-        }
+    
+    for threat in risk_data.get("threats", []):
+        ip = threat["ip"]
+        level = threat["level"]
+        score = threat["score"]
+        
+        if level == "Критический":
+            action = {"action": "block_and_notify", "ip": ip, "reason": f"Критический риск ({score})", "status": "simulated"}
+            print(f"[BLOCK] КРИТИЧЕСКИЙ РИСК: {ip} (блокировка + уведомление)")
+            _send_telegram(f"КРИТИЧЕСКАЯ УГРОЗА: {ip} заблокирован! Риск: {score}")
+        elif level == "Высокий":
+            action = {"action": "notify", "ip": ip, "reason": f"Высокий риск ({score})", "status": "notified"}
+            print(f"[WARN] ВЫСОКИЙ РИСК: {ip} (только уведомление)")
+            _send_telegram(f"ВНИМАНИЕ: Высокий риск для {ip}. Риск: {score}")
+        elif level == "Средний":
+            action = {"action": "log", "ip": ip, "reason": f"Средний риск ({score})", "status": "logged"}
+            print(f"[LOG] СРЕДНИЙ РИСК: {ip} (записан в журнал)")
+        else:
+            action = {"action": "log", "ip": ip, "reason": f"Низкий риск ({score})", "status": "logged"}
+            print(f"[LOG] Низкий риск: {ip} (записан в журнал)")
+            
         actions.append(action)
-        print(f"[BLOCK] имитация блокировки IP: {ip}")
-
-    for entry in virustotal_result.get("malicious_ips", []):
-        ip = entry["ip"]
-        if not any(a["ip"] == ip for a in actions):
-            action = {
-                "action": "block_ip",
-                "ip": ip,
-                "reason": f"VirusTotal: {entry['malicious']} detections",
-                "status": "simulated",
-            }
-            actions.append(action)
-            print(f"[BLOCK] имитация блокировки IP: {ip} (VT: {entry['malicious']})")
-
-    if actions:
-        message = f"Threat Monitor: обнаружено {len(actions)} угроз\n"
-        for a in actions[:5]:
-            message += f"• {a['ip']} — {a['reason']}\n"
-        _send_telegram(message)
-
+        
     return actions
