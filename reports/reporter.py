@@ -20,11 +20,13 @@ def save_csv_report(actions: list[dict]) -> str:
     """Сохраняет список выполненных действий в формате CSV"""
     _ensure_output()
     path = os.path.join(config.OUTPUT_DIR, f"actions_{int(datetime.now().timestamp())}.csv")
+
     if not actions:
-        with open(path, "w", encoding="utf-8") as f:
+        with open(path, "w", encoding="utf-8-sig", newline="") as f:
             f.write("action,ip,reason,status\n")
         return path
-    with open(path, "w", encoding="utf-8", newline="") as f:
+        
+    with open(path, "w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=actions[0].keys())
         writer.writeheader()
         writer.writerows(actions)
@@ -68,6 +70,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 <table><tr><th>Действие</th><th>IP</th><th>Причина</th></tr>
 {action_rows}
 </table>
+<h2>Оценка уровня риска IP</h2>
+<table><tr><th>IP</th><th>Уровень</th><th>Баллы</th><th>Факторы</th></tr>
+{risk_rows}
+</table>
+<h2>AbuseIPDB / AlienVault</h2>
+<table><tr><th>IP</th><th>Источник</th><th>Уровень угрозы</th></tr>
+{new_sources_rows}
+</table>
 </body>
 </html>
 """
@@ -91,6 +101,18 @@ def save_html_report(data: dict) -> str:
         for a in data.get("actions", [])
     ) or "<tr><td colspan='3'>—</td></tr>"
 
+    new_sources_data = data.get("new_sources", {}).get("malicious_ips", [])
+    new_sources_rows = "".join(
+        f"<tr><td class='hit'>{item['ip']}</td><td>{item['source']}</td><td>{item['score']}</td></tr>"
+        for item in new_sources_data
+    ) or "<tr><td colspan='3'>—</td></tr>"
+
+    risk_data = data.get("risk_data", {}).get("threats", [])
+    risk_rows = "".join(
+        f"<tr><td class='hit'>{r['ip']}</td><td>{r['level']}</td><td>{r['score']}</td><td>{r['factors']}</td></tr>"
+        for r in risk_data
+    ) or "<tr><td colspan='4'>—</td></tr>"
+
     html = HTML_TEMPLATE.format(
         date=datetime.now().strftime("%d.%m.%Y %H:%M:%S"),
         n_alerts=len(data.get("suricata", {}).get("alerts", [])),
@@ -100,6 +122,8 @@ def save_html_report(data: dict) -> str:
         vuln_rows=vuln_rows,
         suspicious_rows=suspicious_rows,
         action_rows=action_rows,
+        new_sources_rows=new_sources_rows,
+        risk_rows=risk_rows
     )
 
     path = os.path.join(config.OUTPUT_DIR, f"report_{int(datetime.now().timestamp())}.html")

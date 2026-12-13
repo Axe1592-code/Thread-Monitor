@@ -46,3 +46,37 @@ def build_charts(suricata_result: dict, vulners_result: dict) -> list[str]:
         paths.append(p)
 
     return paths
+
+def build_risk_chart(risk_data: dict) -> str:
+    """Строит график распределения угроз по уровням риска"""
+    os.makedirs(config.OUTPUT_DIR, exist_ok=True)
+    ts = int(datetime.now().timestamp())
+    
+    levels = ["Критический", "Высокий", "Средний", "Низкий"]
+    counts = [
+        risk_data.get("critical_count", 0),
+        risk_data.get("high_count", 0),
+        risk_data.get("medium_count", 0),
+        risk_data.get("low_count", 0)
+    ]
+    
+    # Если нет данных, ставим нули
+    if sum(counts) == 0:
+        return ""
+        
+    colors = ["#f85149", "#d29922", "#58a6ff", "#3fb950"]
+    fig, ax = plt.subplots(figsize=(8, 5))
+    sns.barplot(x=levels, y=counts, ax=ax, hue=levels, palette=colors, legend=False)
+    ax.set_title("Распределение угроз по уровням риска")
+    ax.set_xlabel("Уровень риска")
+    ax.set_ylabel("Количество IP")
+    
+    for i, v in enumerate(counts):
+        if v > 0:
+            ax.text(i, v + 0.1, str(v), ha='center', va='bottom', color='white')
+            
+    p = os.path.join(config.OUTPUT_DIR, f"risk_levels_{ts}.png")
+    plt.tight_layout()
+    plt.savefig(p, dpi=120)
+    plt.close()
+    return p
