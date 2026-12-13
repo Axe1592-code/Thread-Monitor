@@ -4,7 +4,6 @@ __pycache__/
 .venv/
 venv/
 !output/.gitkeep
-#output/*.json
-#output/*.csv
-#output/*.png
-#output/*.html
+threat_monitor.log
+*.db
+output/
