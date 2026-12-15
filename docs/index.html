@@ -21,45 +21,49 @@
         p { color: #8b949e; font-size: 1.2em; }
         .hint { margin-top: 30px; color: #58a6ff; font-size: 0.9em; animation: blink 1.5s infinite; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .btn {
+            display: inline-block;
+            background: #238636;
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 20px;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #2ea043; transform: scale(1.05); }
         #after-click { display: none; }
     </style>
 </head>
-<body onclick="startMusic()">
+<body>
     <div id="before-click">
         <h1>🛡️ THREAT MONITOR</h1>
-        <p>Добро пожаловать!</p>
+        <p>Нажмите, чтобы включить саундтрек</p>
         <div class="hint">▶ КЛИКНИТЕ, ЧТОБЫ НАЧАТЬ</div>
     </div>
 
     <div id="after-click">
-        <h1>🛡️ THREAT MONITOR</h1>
-        <p>Проект открыт в новой вкладке.</p>
-        <p>Не закрывайте эту вкладку до закрытия проекта!</p>
+        <h1>🎵 Threat Monitor</h1>
+        <p>Проект готов. Нажмите кнопку ниже, чтобы открыть GitHub.</p>
+        <a href="https://github.com/Axe1592-code/Thread-Monitor" target="_blank" class="btn">🚀 Открыть проект</a>
+        <p style="margin-top:20px; font-size:0.9em;">Не закрывайте эту вкладку!</p>
     </div>
 
     <audio id="intro" src="intro.mp3" loop></audio>
 
-<script>
-    let started = false;
+    <script>
+        function startMusic() {
+            const audio = document.getElementById('intro');
+            audio.volume = 0.4;
+            audio.play().catch(e => console.log("Звук заблокирован:", e));
 
-    function startMusic() {
-        if (started) return;
-        started = true;
+            document.getElementById('before-click').style.display = 'none';
+            document.getElementById('after-click').style.display = 'block';
+        }
 
-        const audio = document.getElementById('intro');
-        audio.volume = 0.4;
-        audio.play().catch(e => console.log("Звук заблокирован:", e));
-
-        document.getElementById('before-click').style.display = 'none';
-        document.getElementById('after-click').style.display = 'block';
-
-        window.open("https://github.com/Axe1592-code/Thread-Monitor", "_blank");
-    }
-
-    window.addEventListener('beforeunload', function (e) {
-        e.preventDefault();
-        e.returnValue = '';
-    });
-</script>
+        document.body.addEventListener('click', startMusic, { once: true });
+    </script>
 </body>
 </html>
