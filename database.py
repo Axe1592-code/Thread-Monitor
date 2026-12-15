@@ -83,3 +83,44 @@ def search_ip_history(ip: str):
     rows = cursor.fetchall()
     conn.close()
     return rows
+
+def get_history_paginated(limit=50, offset=0, risk_filter=""):
+    """Возвращает историю с пагинацией и фильтром по риску"""
+    init_db()
+    conn = sqlite3.connect(DB_FILE)
+    cursor = conn.cursor()
+
+    query = "SELECT timestamp, ip, threat_type, details FROM incidents"
+    params = []
+
+    if risk_filter:
+        query += " WHERE threat_type LIKE ?"
+        params.append(f"%{risk_filter}%")
+
+    query += """
+        ORDER BY 
+            CASE 
+                WHEN threat_type LIKE '%Критический%' THEN 1
+                WHEN threat_type LIKE '%Высокий%' THEN 2
+                WHEN threat_type LIKE '%Средний%' THEN 3
+                WHEN threat_type LIKE '%Низкий%' THEN 4
+                ELSE 5
+            END,
+            timestamp DESC
+        LIMIT ? OFFSET ?
+    """
+    params.extend([limit, offset])
+    
+    cursor.execute(query, params)
+    rows = cursor.fetchall()
+
+    count_query = "SELECT COUNT(*) FROM incidents"
+    if risk_filter:
+        count_query += " WHERE threat_type LIKE ?"
+        cursor.execute(count_query, [f"%{risk_filter}%"])
+    else:
+        cursor.execute(count_query)
+    total = cursor.fetchone()[0]
+    
+    conn.close()
+    return rows, total
