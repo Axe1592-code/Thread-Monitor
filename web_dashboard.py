@@ -32,6 +32,27 @@ async def dashboard(request: Request):
         context={"data": latest_report, "data_file": latest_filename}
     )
 
+@app.get("/history", response_class=HTMLResponse)
+async def history_page(request: Request, risk: str = "", page: int = 1):
+    """Страница истории инцидентов с фильтром и пагинацией"""
+    from database import get_history_paginated
+    limit = 50
+    offset = (page - 1) * limit
+    
+    history, total = get_history_paginated(limit=limit, offset=offset, risk_filter=risk)
+    total_pages = (total + limit - 1) // limit
+    
+    return templates.TemplateResponse(
+        request=request, name="history.html", 
+        context={
+            "history": history, 
+            "total": total, 
+            "selected_risk": risk,
+            "current_page": page,
+            "total_pages": total_pages
+        }
+    )
+
 @app.get("/api/latest")
 async def get_latest_report_timestamp():
     """Возвращает имя последнего файла отчета для авто-обновления"""
