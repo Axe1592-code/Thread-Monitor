@@ -77,7 +77,7 @@
 
 ## Архитектура проекта
 
-![Архитектура проекта](docs/architecture.png) 
+![Архитектура проекта](docs/architecture_.png) 
 
 </span>
 </div>
