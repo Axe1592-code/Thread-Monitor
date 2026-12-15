@@ -341,6 +341,11 @@ def main_menu():
         choice = Prompt.ask("\nВыберите действие", choices=["0", "1", "2", "3", "4"])
         
         if choice == "0":
+            import os
+            if os.path.exists('/.dockerenv'):
+                console.print("\n[yellow]⚠️ Вы находитесь внутри Docker-контейнера.[/yellow]")
+                console.print("[yellow]Контейнер продолжает работать в фоне. Чтобы остановить его, выполните в терминале:[/yellow]")
+                console.print("[bold cyan]docker compose down[/bold cyan]")
             console.print("[cyan]До встречи![/cyan]")
             sys.exit(0)
         elif choice == "1":
