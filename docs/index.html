@@ -19,23 +19,9 @@
             cursor: pointer;
         }
         h1 { color: #f85149; text-shadow: 0 0 20px #f85149; font-size: 3em; }
-        p { color: #8b949e; font-size: 1.2em; }
-        .blink {
-            margin-top: 30px;
-            color: #58a6ff;
-            font-size: 1.1em;
-            animation: blink 1.5s infinite;
-        }
-        .blink-loading {
-            margin-top: 30px;
-            color: #d29922;
-            font-size: 1.1em;
-            animation: blink 0.8s infinite;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.2; }
-        }
+        .blink { margin-top: 30px; color: #58a6ff; font-size: 1.1em; animation: blink 1.5s infinite; }
+        .blink-loading { margin-top: 30px; color: #d29922; font-size: 1.1em; animation: blink 0.8s infinite; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
         #content-loading { display: none; }
     </style>
 </head>
@@ -50,6 +36,8 @@
         <div class="blink-loading" id="loading-text">⏳ ЗАГРУЗКА...</div>
     </div>
 
+    <a id="hidden-link" href="https://github.com/Axe1592-code/Thread-Monitor" target="_blank" rel="noopener" style="display:none;"></a>
+
     <audio id="intro" src="intro.mp3" preload="auto" loop></audio>
 
     <script>
@@ -57,35 +45,24 @@
         const startScreen = document.getElementById('content-start');
         const loadingScreen = document.getElementById('content-loading');
         const loadingText = document.getElementById('loading-text');
+        const hiddenLink = document.getElementById('hidden-link');
         let started = false;
 
         function startProcess() {
             if (started) return;
             started = true;
 
+            hiddenLink.click();
+
             startScreen.style.display = 'none';
             loadingScreen.style.display = 'block';
 
-            const launch = () => {
-                audio.volume = 0.4;
-                audio.play().catch(e => console.log("Звук заблокирован:", e));
-                
+            audio.volume = 0.4;
+            audio.play().catch(e => console.log("Звук не запустился:", e));
+
+            setTimeout(() => {
                 loadingText.style.display = 'none';
-
-                setTimeout(() => {
-                    window.open("https://github.com/Axe1592-code/Thread-Monitor", "_blank");
-                }, 300);
-            };
-
-            if (audio.readyState >= 4) {
-                launch();
-            } else {
-                audio.addEventListener('canplaythrough', launch, { once: true });
-                audio.addEventListener('error', () => {
-                    loadingText.style.display = 'none';
-                    window.open("https://github.com/Axe1592-code/Thread-Monitor", "_blank");
-                }, { once: true });
-            }
+            }, 1000);
         }
 
         window.addEventListener('beforeunload', (e) => {
