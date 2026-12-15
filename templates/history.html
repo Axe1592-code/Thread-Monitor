@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>История инцидентов - Threat Monitor</title>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0d1117; color: #c9d1d9; font-family: 'JetBrains Mono', monospace; padding: 20px; margin: 0; min-height: 100vh; }
+        #matrix { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.15; }
+        .container { max-width: 1200px; margin: 0 auto; background: #0d1117; border: 1px solid #30363d; border-radius: 12px; padding: 30px; box-shadow: 0 0 30px rgba(88, 166, 255, 0.2); position: relative; z-index: 1; }
+        h1 { color: #f85149; text-align: center; text-shadow: 0 0 15px #f85149; }
+        .filter-bar { text-align: center; margin: 20px 0; }
+        select { background: #161b22; color: #c9d1d9; border: 1px solid #30363d; padding: 10px; font-family: inherit; border-radius: 5px; font-size: 16px; }
+        button { background: #238636; color: white; border: none; padding: 10px 20px; font-family: inherit; border-radius: 5px; cursor: pointer; margin-left: 10px; box-shadow: 0 0 10px rgba(35, 134, 54, 0.5); }
+        button:hover { box-shadow: 0 0 20px rgba(35, 134, 54, 0.9); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #161b22; }
+        th, td { border: 1px solid #30363d; padding: 10px; text-align: left; }
+        th { background: #161b22; color: #58a6ff; text-shadow: 0 0 5px #58a6ff; }
+        .risk-critical { color: #f85149; font-weight: bold; text-shadow: 0 0 5px #f85149; }
+        .risk-high { color: #d29922; font-weight: bold; }
+        .risk-medium { color: #58a6ff; }
+        .risk-low { color: #3fb950; }
+        a { color: #58a6ff; text-decoration: none; display: inline-block; margin-top: 20px; }
+        a:hover { text-shadow: 0 0 10px #58a6ff; }
+    </style>
+</head>
+<body>
+    <canvas id="matrix"></canvas>
+    <div class="container">
+        <h1>📜 ИСТОРИЯ ИНЦИДЕНТОВ</h1>
+        <div class="filter-bar">
+            <form method="get" action="/history">
+                <select name="risk">
+                    <option value="">Все уровни</option>
+                    <option value="Критический" {% if selected_risk == "Критический" %}selected{% endif %}>Критический</option>
+                    <option value="Высокий" {% if selected_risk == "Высокий" %}selected{% endif %}>Высокий</option>
+                    <option value="Средний" {% if selected_risk == "Средний" %}selected{% endif %}>Средний</option>
+                    <option value="Низкий" {% if selected_risk == "Низкий" %}selected{% endif %}>Низкий</option>
+                </select>
+                <button type="submit">Применить</button>
+            </form>
+        </div>
+        <p style="text-align: center;">Всего записей: {{ total }}</p>
+        <table>
+            <tr><th>Дата</th><th>IP / Объект</th><th>Тип</th><th>Детали</th></tr>
+            {% for row in history %}
+            <tr>
+                <td>{{ row[0] }}</td>
+                <td>{{ row[1] }}</td>
+                <td class="{% if 'Критический' in row[2] %}risk-critical{% elif 'Высокий' in row[2] %}risk-high{% elif 'Средний' in row[2] %}risk-medium{% else %}risk-low{% endif %}">{{ row[2] }}</td>
+                <td>{{ row[3] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+        <div style="text-align: center; margin-top: 20px;">
+            {% if current_page > 1 %}
+                <a href="/history?risk={{ selected_risk }}&page={{ current_page - 1 }}" style="margin-right: 10px;">← Назад</a>
+            {% endif %}
+            <span>Страница {{ current_page }} из {{ total_pages }}</span>
+            {% if current_page < total_pages %}
+                <a href="/history?risk={{ selected_risk }}&page={{ current_page + 1 }}" style="margin-left: 10px;">Вперед →</a>
+            {% endif %}
+        </div>
+        <div style="text-align: center;">
+            <a href="/">← Вернуться на дашборд</a>
+        </div>
+    </div>
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const letters = "01ABCDEF";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+        function draw() {
+            ctx.fillStyle = "rgba(13, 17, 23, 0.1)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "#ffffff";
+            ctx.font = fontSize + "px monospace";
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                drops[i]++;
+            }
+        }
+        setInterval(draw, 50);
+    </script>
+</body>
+</html>
