@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>🎵 Threat Monitor — Не закрывайте эту вкладку!</title>
+    <title>🎵 Threat Monitor — Вход</title>
     <style>
         body {
             background: #0d1117;
@@ -15,55 +15,87 @@
             margin: 0;
             flex-direction: column;
             text-align: center;
-            user-select: none;
         }
         h1 { color: #f85149; text-shadow: 0 0 20px #f85149; font-size: 3em; }
         p { color: #8b949e; font-size: 1.2em; }
-        .hint { margin-top: 30px; color: #58a6ff; font-size: 0.9em; animation: blink 1.5s infinite; }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
         .btn {
-            display: inline-block;
             background: #238636;
             color: white;
             padding: 15px 30px;
             font-size: 1.2em;
             border-radius: 8px;
-            text-decoration: none;
-            margin-top: 20px;
+            border: none;
+            cursor: pointer;
             font-family: inherit;
+            margin-top: 20px;
             transition: 0.3s;
         }
         .btn:hover { background: #2ea043; transform: scale(1.05); }
+        .btn:disabled { background: #484f58; cursor: wait; }
         #after-click { display: none; }
+        .warning {
+            color: #f85149;
+            margin-top: 30px;
+            font-size: 0.9em;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
     </style>
 </head>
 <body>
     <div id="before-click">
         <h1>🛡️ THREAT MONITOR</h1>
-        <p>Нажмите, чтобы включить саундтрек</p>
-        <div class="hint">▶ КЛИКНИТЕ, ЧТОБЫ НАЧАТЬ</div>
+        <p>Нажмите кнопку, чтобы войти в проект</p>
+        <button id="start-btn" class="btn" onclick="startMusic()">▶ ВОЙТИ!</button>
     </div>
 
     <div id="after-click">
         <h1>🎵 Threat Monitor</h1>
-        <p>Проект готов. Нажмите кнопку ниже, чтобы открыть GitHub.</p>
-        <a href="https://github.com/Axe1592-code/Thread-Monitor" target="_blank" class="btn">🚀 Открыть проект</a>
-        <p style="margin-top:20px; font-size:0.9em;">Не закрывайте эту вкладку!</p>
+        <p>Проект открыт в новой вкладке.</p>
+        <p>Не закрывайте эту вкладку!</p>
+        <a href="https://github.com/Axe1592-code/Thread-Monitor" target="_blank" class="btn">🚀 ОТКРЫТЬ ПРОЕКТ</a>
     </div>
 
-    <audio id="intro" src="intro.mp3" loop></audio>
+    <audio id="intro" src="intro.mp3" preload="auto" loop></audio>
 
     <script>
-        function startMusic() {
-            const audio = document.getElementById('intro');
-            audio.volume = 0.4;
-            audio.play().catch(e => console.log("Звук заблокирован:", e));
+        const audio = document.getElementById('intro');
+        const startBtn = document.getElementById('start-btn');
+        let ready = false;
+        audio.addEventListener('canplaythrough', () => {
+            ready = true;
+            console.log("Аудио готово");
+        });
 
-            document.getElementById('before-click').style.display = 'none';
-            document.getElementById('after-click').style.display = 'block';
+        audio.addEventListener('error', () => {
+            console.log("Ошибка загрузки аудио:", audio.error);
+        });
+
+        function startMusic() {
+            if (!ready) {
+                startBtn.textContent = "⏳ ЗАГРУЗКА...";
+                audio.addEventListener('canplaythrough', () => {
+                    startBtn.textContent = "▶ НАЖМИТЕ ЧТОБЫ ВОЙТИ!";
+                    startMusic();
+                }, { once: true });
+                return;
+            }
+
+            audio.volume = 0.4;
+            audio.play().then(() => {
+                document.getElementById('before-click').style.display = 'none';
+                document.getElementById('after-click').style.display = 'block';
+                window.open("https://github.com/Axe1592-code/Thread-Monitor", "_blank");
+            }).catch(e => {
+                console.log("Браузер заблокировал:", e);
+                startBtn.textContent = "❌ БРАУЗЕР ЗАБЛОКИРОВАЛ ЗВУК";
+            });
         }
 
-        document.body.addEventListener('click', startMusic, { once: true });
+        window.addEventListener('beforeunload', (e) => {
+            e.preventDefault();
+            e.returnValue = '';
+        });
     </script>
 </body>
 </html>
