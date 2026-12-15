@@ -128,6 +128,7 @@ thread_monitor/
 │   └── test_analyzer.py    # Тесты для модуля анализа (pytest)
 ├── .dockerignore           # Исключения для сборки Docker
 ├── .env.example            # Шаблон переменных окружения
+├── .gitattributes.         # Правило для исклбчения HTML из статистики (визуал, все таки проект Python)
 ├── .gitignore              # Исключения для Git
 ├── ai_analyst.py           # Модуль интеграции с LLM (Groq)
 ├── config.py               # Загрузка .env и константы
