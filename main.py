@@ -321,7 +321,6 @@ def main_menu():
     parser.add_argument("--log", type=str, default="data/suricata.log", help="Путь к файлу логов")
     args = parser.parse_args()
     
-    # Переопределяем настройки из аргументов
     import config
     config.CVSS_THRESHOLD = args.cvss
     config.SURICATA_LOG = args.log
@@ -383,9 +382,14 @@ def main_menu():
                     elif nav == ">" and page < pages - 1:
                         page += 1
         elif choice == "4":
-            console.print("\n[cyan]Веб-сервер запущен автоматически в Docker.[/cyan]")
-            console.print("[green]Откройте http://localhost:9090 в браузере (порт из docker-compose).[/green]")
-            Prompt.ask("\n[green]Нажмите Enter, чтобы вернуться в меню[/green]")
+            console.print("\n[cyan]Запуск веб-сервера...[/cyan]")
+            console.print("[yellow]Нажмите Ctrl+C, чтобы остановить сервер[/yellow]")
+            try:
+                from web_dashboard import run_dashboard
+                run_dashboard()
+            except KeyboardInterrupt:
+                console.print("\n[yellow]Веб-сервер остановлен[/yellow]")
+                Prompt.ask("Нажмите Enter, чтобы вернуться в меню")
 
 if __name__ == "__main__":
     main_menu()
