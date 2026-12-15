@@ -6,6 +6,7 @@ services:
       - ./output:/app/output
       - ./data:/app/data
       - ./templates:/app/templates
+      - ./.env:/app/.env:ro
     stdin_open: true
     tty: true
     ports:
