@@ -11,26 +11,53 @@
             font-family: 'JetBrains Mono', monospace; 
             padding: 20px; 
             margin: 0;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
+            align-items: flex-start;
         }
+
+        #matrix {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
         .container { 
             width: 100%;
-            max-width: 1200px;
-            text-align: left;
+            max-width: 1000px;
+            background: #0d1117;
+            border: 1px solid #30363d;
+            border-radius: 12px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 0 30px rgba(138, 43, 226, 0.2);
+            position: relative;
+            z-index: 1;
         }
+
         h1 { 
             color: #8a2be2; 
             text-align: center; 
+            text-shadow: 0 0 15px #8a2be2, 0 0 30px #8a2be2;
+            animation: neon-flicker 2s infinite alternate;
         }
+
         p { 
             text-align: center; 
+            color: #8b949e;
         }
+
         .form-group {
             display: flex;
             justify-content: center;
-            margin-bottom: 20px;
+            margin: 20px 0;
         }
+
         input[type="text"] { 
             width: 60%; 
             padding: 12px; 
@@ -42,6 +69,12 @@
             font-family: inherit; 
             outline: none;
         }
+
+        input[type="text"]:focus {
+            border-color: #8a2be2;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+        }
+
         button { 
             padding: 12px 24px; 
             font-size: 16px; 
@@ -52,33 +85,63 @@
             cursor: pointer; 
             font-family: inherit; 
             font-weight: bold;
+            box-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
+            transition: 0.3s;
         }
+
         button:hover {
             background: #9b4dff;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.9);
         }
+
         .result { 
             background: #161b22; 
             border: 1px solid #8a2be2; 
+            padding: 20px; 
             border-radius: 6px; 
             margin-top: 20px; 
             color: #e6edf3; 
-            line-height: 1.5; 
+            white-space: pre-wrap;
+            word-break: break-all;
+            overflow-wrap: anywhere;
+            line-height: 1.6;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+            text-align: left;
         }
-        .result strong {
-            color: #8a2be2;
+
+        .result-title {
+            font-weight: bold; 
+            color: #8a2be2; 
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #8a2be2;
         }
+
         a { 
             color: #58a6ff; 
             text-decoration: none; 
             display: inline-block;
             margin-top: 20px;
+            transition: 0.3s;
         }
+
         a:hover {
+            text-shadow: 0 0 10px #58a6ff;
             text-decoration: underline;
+        }
+
+        @keyframes neon-flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% {
+                text-shadow: 0 0 15px #8a2be2, 0 0 30px #8a2be2;
+            }
+            20%, 24%, 55% {
+                text-shadow: 0 0 5px #8a2be2;
+            }
         }
     </style>
 </head>
 <body>
+    <canvas id="matrix"></canvas>
+
     <div class="container">
         <h1>🤖 AI Агент Безопасности</h1>
         <p>Введите IP-адрес, и AI проанализирует его на основе исторических данных и базы знаний</p>
@@ -91,18 +154,17 @@
         </div>
 
         {% if result %}
-            <div class="result" style="text-align: left; padding: 15px;">
-                <div style="font-weight: bold; color: #8a2be2; margin-bottom: 10px;">
-                Заключение AI:
-                </div>
+            <div class="result">
+                <div class="result-title">Заключение AI:</div>
                 <div id="raw-ai-text" style="display: none;">{{ result }}</div>
-                <div id="clean-ai-text" style="white-space: pre-wrap; word-break: break-all;"></div>
+                <div id="clean-ai-text"></div>
             </div>
             
             <script>
                 const rawText = document.getElementById('raw-ai-text').innerText;
-                const cleanText = rawText.replace(/\*/g, '');
-                document.getElementById('clean-ai-text').innerText = cleanText;
+                let formattedText = rawText.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+                formattedText = formattedText.replace(/\*/g, '');
+                document.getElementById('clean-ai-text').innerHTML = formattedText;
             </script>
         {% endif %}
         
@@ -110,5 +172,41 @@
             <a href="/">← Вернуться на главный дашборд</a>
         </div>
     </div>
+    <script>
+        const canvas = document.getElementById('matrix');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = "01ABCDEF";
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const drops = Array(Math.floor(columns)).fill(1);
+
+        function draw() {
+            ctx.fillStyle = "rgba(13, 17, 23, 0.1)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#ffffff";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(draw, 50);
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
 </body>
 </html>
