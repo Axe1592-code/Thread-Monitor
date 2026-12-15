@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Threat Monitor — Вход</title>
+    <style>
+        body {
+            background: #0d1117;
+            color: #c9d1d9;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        h1 { 
+            color: #f85149; 
+            text-shadow: 0 0 20px #f85149; 
+            font-size: 3em;
+        }
+        p { color: #8b949e; font-size: 1.2em; }
+        .hint {
+            margin-top: 30px;
+            color: #58a6ff;
+            font-size: 0.9em;
+            animation: blink 1.5s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body onclick="startMusic()">
+    <h1>🛡️ THREAT MONITOR</h1>
+    <p>Нажмите в любом месте, чтобы войти в проект</p>
+    <div class="hint">▶ КЛИКНИТЕ, ЧТОБЫ НАЧАТЬ</div>
+
+    <audio id="intro" src="intro.mp3" loop></audio>
+
+    <script>
+        function startMusic() {
+            const audio = document.getElementById('intro');
+            if (audio.paused) {
+                audio.volume = 0.4;
+                audio.play().catch(e => console.log("Звук заблокирован:", e));
+            }
+            // Перекидываем на GitHub через 1.5 секунды
+            setTimeout(() => {
+                window.location.href = "https://github.com/Axe1592-code/Thread-Monitor";
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
