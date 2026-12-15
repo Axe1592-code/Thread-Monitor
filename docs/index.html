@@ -39,30 +39,27 @@
 
     <audio id="intro" src="intro.mp3" loop></audio>
 
-    <script>
-        let started = false;
+<script>
+    let started = false;
 
-        function startMusic() {
-            if (started) return;
-            started = true;
+    function startMusic() {
+        if (started) return;
+        started = true;
 
-            const audio = document.getElementById('intro');
-            audio.volume = 0.4;
-            audio.play().catch(e => console.log("Звук заблокирован:", e));
+        const audio = document.getElementById('intro');
+        audio.volume = 0.4;
+        audio.play().catch(e => console.log("Звук заблокирован:", e));
 
-            document.getElementById('before-click').style.display = 'none';
-            document.getElementById('after-click').style.display = 'block';
+        document.getElementById('before-click').style.display = 'none';
+        document.getElementById('after-click').style.display = 'block';
 
-            setTimeout(() => {
-                window.open("https://github.com/Axe1592-code/Thread-Monitor", "_blank");
-            }, 1500);
-        }
+        window.open("https://github.com/Axe1592-code/Thread-Monitor", "_blank");
+    }
 
-        // Предупреждение при закрытии вкладки
-        window.addEventListener('beforeunload', function (e) {
-            e.preventDefault();
-            e.returnValue = '';
-        });
-    </script>
+    window.addEventListener('beforeunload', function (e) {
+        e.preventDefault();
+        e.returnValue = '';
+    });
+</script>
 </body>
 </html>
