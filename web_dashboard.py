@@ -18,16 +18,28 @@ templates = Jinja2Templates(directory=BASE_DIR / "templates")
 async def dashboard(request: Request):
     """Отображает главную страницу дашборда"""
     latest_report = None
+    latest_filename = ""
     reports = [f for f in os.listdir(config.OUTPUT_DIR) if f.endswith(".json")]
     if reports:
         reports.sort(reverse=True)
-        latest_file = os.path.join(config.OUTPUT_DIR, reports[0])
+        latest_filename = reports[0]
+        latest_file = os.path.join(config.OUTPUT_DIR, latest_filename)
         with open(latest_file, "r", encoding="utf-8") as f:
             latest_report = json.load(f)
             
     return templates.TemplateResponse(
-        request=request, name="dashboard.html", context={"data": latest_report}
+        request=request, name="dashboard.html", 
+        context={"data": latest_report, "data_file": latest_filename}
     )
+
+@app.get("/api/latest")
+async def get_latest_report_timestamp():
+    """Возвращает имя последнего файла отчета для авто-обновления"""
+    reports = [f for f in os.listdir(config.OUTPUT_DIR) if f.endswith(".json")]
+    if not reports:
+        return {"latest": None}
+    reports.sort(reverse=True)
+    return {"latest": reports[0]}
 
 @app.get("/agent", response_class=HTMLResponse)
 async def agent_page(request: Request):
@@ -55,11 +67,11 @@ async def agent_analyze(request: Request, ip: str = Form(...)):
         request=request, name="agent.html", context={"result": result, "ip": ip}
     )
 
-def run_dashboard(port=8000):
+def run_dashboard(port=9090):
     print(f"\n[+] Веб-дашборд доступен по адресу: http://localhost:{port}")
     uvicorn.run(app, host="0.0.0.0", port=port, log_level="info")
 
-def run_dashboard_in_background(port=8000):
+def run_dashboard_in_background(port=9090):
     """Заглушка для обратной совместимости с main.py"""
     print(f"\n[+] Веб-сервер уже работает в фоне на порту {port}")
-    print("[+] Откройте http://localhost:8000 в браузере")
+    print("[+] Откройте http://localhost:9090 в браузере")
