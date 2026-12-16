@@ -38,7 +38,7 @@ def save_incidents(actions: list[dict], findings: list[dict], risk_data: dict = 
         
     for finding in findings:
         obj_id = finding.get("id", finding.get("path", "N/A"))
-        threat_type = finding.get("title", finding.get("type", "CVE"))
+        threat_type = f"{finding.get('title', 'CVE')} ({finding.get('level', '—')})"
         cursor.execute(
             "INSERT INTO incidents (timestamp, ip, threat_type, details) VALUES (?, ?, ?, ?)",
             (now, obj_id, threat_type, f"CVSS: {finding.get('cvss', 'N/A')}")
