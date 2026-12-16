@@ -59,7 +59,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
   <div class="stat"><span class="stat-num">{n_actions}</span>действий</div>
 </div>
 <h2>Опасные уязвимости (CVSS >= 7.0)</h2>
-<table><tr><th>CVE</th><th>CVSS</th><th>Описание</th></tr>
+<table><tr><th>CVE</th><th>CVSS</th><th>Уровень</th><th>Описание</th></tr>
 {vuln_rows}
 </table>
 <h2>Подозрительные IP</h2>
@@ -87,9 +87,9 @@ def save_html_report(data: dict) -> str:
     _ensure_output()
 
     vuln_rows = "".join(
-        f"<tr><td>{v['id']}</td><td class='hit'>{v['cvss']}</td><td>{v['title']}</td></tr>"
+        f"<tr><td>{v['id']}</td><td class='hit'>{v['cvss']}</td><td>{v.get('level', '—')}</td><td>{v['title']}</td></tr>"
         for v in data.get("vulners", {}).get("dangerous", [])
-    ) or "<tr><td colspan='3'>—</td></tr>"
+    ) or "<tr><td colspan='4'>—</td></tr>"
 
     suspicious_rows = "".join(
         f"<tr><td>{ip}</td><td>suspicious activity</td></tr>"
