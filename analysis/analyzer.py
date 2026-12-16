@@ -76,11 +76,22 @@ def analyze_vulners(vulners_data: dict) -> dict:
     for v in vulns:
         score = v.get("cvss", {}).get("score", 0)
         all_cvss.append(score)
+        
+        if score >= 9.0:
+            level = "Критический"
+        elif score >= 7.0:
+            level = "Высокий"
+        elif score >= 4.0:
+            level = "Средний"
+        else:
+            level = "Низкий"
+        
         if score >= config.CVSS_THRESHOLD:
             dangerous.append({
                 "id": v.get("id"),
                 "title": v.get("title"),
                 "cvss": score,
+                "level": level,
                 "description": v.get("description", ""),
             })
 
