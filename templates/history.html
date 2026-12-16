@@ -42,12 +42,31 @@
         </div>
         <p style="text-align: center;">Всего записей: {{ total }}</p>
         <table>
-            <tr><th>Дата</th><th>IP / Объект</th><th>Тип</th><th>Детали</th></tr>
+            <tr>
+                <th>Дата</th>
+                <th>IP / Объект</th>
+                <th>Тип</th>
+                <th>Уровень</th>
+                <th>Детали</th>
+            </tr>
             {% for row in history %}
             <tr>
                 <td>{{ row[0] }}</td>
                 <td>{{ row[1] }}</td>
-                <td class="{% if 'Критический' in row[2] %}risk-critical{% elif 'Высокий' in row[2] %}risk-high{% elif 'Средний' in row[2] %}risk-medium{% else %}risk-low{% endif %}">{{ row[2] }}</td>
+                <td>{{ row[2] }}</td>
+                <td>
+                    {% if 'Критический' in row[2] or 'Критический' in row[3] %}
+                        <span class="risk-critical">Критический</span>
+                    {% elif 'Высокий' in row[2] or 'Высокий' in row[3] %}
+                        <span class="risk-high">Высокий</span>
+                    {% elif 'Средний' in row[2] or 'Средний' in row[3] %}
+                        <span class="risk-medium">Средний</span>
+                    {% elif 'Низкий' in row[2] or 'Низкий' in row[3] %}
+                        <span class="risk-low">Низкий</span>
+                    {% else %}
+                        <span style="color: #8b949e;">—</span>
+                    {% endif %}
+                </td>
                 <td>{{ row[3] }}</td>
             </tr>
             {% endfor %}
