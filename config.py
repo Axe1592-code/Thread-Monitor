@@ -46,3 +46,4 @@ DATA_DIR = "data"
 SURICATA_LOG = os.path.join(DATA_DIR, "suricata.log")
 CVSS_THRESHOLD = 7.0
 DNS_THRESHOLD = 50
+REPORT_FORMAT = "all"
