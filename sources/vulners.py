@@ -1,6 +1,7 @@
 import random
 import requests
 import config
+import time
 
 def _mock_vulners_response(query: str) -> dict:
     """Генерирует имитацию ответа от API Vulners с реалистичными данными"""
@@ -24,10 +25,13 @@ def search_vulners(query: str) -> dict:
 
     url = "https://vulners.com/api/v3/search/lucene/"
     headers = {"X-Api-Key": config.VULNERS_API_KEY}
-    payload = {"query": query, "size": 10}
     
     try:
-        r = requests.post(url, headers=headers, json=payload, timeout=10)
+        r = requests.get(url, headers=headers, timeout=10)
+        if r.status_code == 429:
+            print("[!] Превышен лимит запросов (429). Ждём 60 секунд...")
+            time.sleep(60)
+            r = requests.get(url, headers=headers, timeout=10)
         r.raise_for_status()
         return r.json()
     except Exception as e:

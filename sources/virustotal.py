@@ -1,6 +1,7 @@
 import random
 import requests
 import config
+import time
 
 def _mock_virustotal_response(ip: str) -> dict:
     """Генерирует имитацию ответа от API VirusTotal для указанного IP"""
@@ -35,6 +36,10 @@ def check_ip_virustotal(ip: str) -> dict:
     
     try:
         r = requests.get(url, headers=headers, timeout=10)
+        if r.status_code == 429:
+            print("[!] Превышен лимит запросов (429). Ждём 60 секунд...")
+            time.sleep(60)
+            r = requests.get(url, headers=headers, timeout=10)
         r.raise_for_status()
         return r.json()
     except Exception as e:
