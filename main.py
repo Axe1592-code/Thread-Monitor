@@ -161,9 +161,6 @@ def perform_analysis():
         border_style="red"
     ))
 
-    import importlib
-    importlib.reload(config)
-
     if not config.MOCK_MODE:
         vt_key = config.VIRUSTOTAL_API_KEY
         vulners_key = config.VULNERS_API_KEY
@@ -265,17 +262,20 @@ def perform_analysis():
     save_incidents(actions, all_findings, risk_data)
     log.info("История инцидентов сохранена в локальную БД SQLite")
     
-    json_path = save_json_report(full_data)
-    csv_path = save_csv_report(actions)
-    html_path = save_html_report(full_data)
+    if config.REPORT_FORMAT in ("json", "all"):
+        json_path = save_json_report(full_data)
+        console.print(f"  [+] JSON: {json_path}")
+    if config.REPORT_FORMAT in ("csv", "all"):
+        csv_path = save_csv_report(actions)
+        console.print(f"  [+] CSV: {csv_path}")
+    if config.REPORT_FORMAT in ("html", "all"):
+        html_path = save_html_report(full_data)
+        console.print(f"  [+] HTML: {html_path}")
     charts = build_charts(suricata_result, vulners_result)
 
     risk_chart = build_risk_chart(risk_data) 
     if risk_chart:
         charts.append(risk_chart)
-    console.print(f"  [+] JSON: {json_path}")
-    console.print(f"  [+] CSV: {csv_path}")
-    console.print(f"  [+] HTML: {html_path}")
     for c in charts:
         console.print(f"  [+] график: {c}")
     
@@ -319,9 +319,11 @@ def main_menu():
     parser = argparse.ArgumentParser(description="Threat Monitor CLI")
     parser.add_argument("--cvss", type=float, default=7.0, help="Порог CVSS (по умолчанию 7.0)")
     parser.add_argument("--log", type=str, default="data/suricata.log", help="Путь к файлу логов")
+    parser.add_argument("--format", choices=["json", "csv", "html", "all"], default="all", help="Формат отчёта (json, csv, html, all)")
     args = parser.parse_args()
+    config.REPORT_FORMAT = args.format
+    report_format = args.format
     
-    import config
     config.CVSS_THRESHOLD = args.cvss
     config.SURICATA_LOG = args.log
     while True:
