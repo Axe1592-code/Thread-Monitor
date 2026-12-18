@@ -559,6 +559,8 @@ TELEGRAM_CHAT_ID=ваш_chat_id
   ```
 **Ожидаемый результат: 3 passed.**
 
+![Запуск тестов и результат](docs/tests.png) 
+
 ---
 
 <div align="center">
